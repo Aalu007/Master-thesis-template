@@ -1,15 +1,6 @@
-main-english.pdf
-main-english-*.pdf
+*.pdf
+!figures/*.pdf
 figures/*.pdf_tex
-
-main-english.tex
-main-english-university-of-hamburg.tex
-main-german.tex
-main-german-university-of-hamburg.tex
-main-minted-english.tex
-main-minted-english-university-of-hamburg.tex
-main-minted-german.tex
-main-minted-german-university-of-hamburg.tex
 
 # glossaries
 *.glo-abr
