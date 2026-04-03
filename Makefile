@@ -12,7 +12,7 @@ editor = gedit
 # Files
 
 ## Main file name and literature list
-MASTER_TEX = main-english.tex
+MASTER_TEX = main.tex
 LITERATURE = bibliography.bib
 
 ## Derived file names
