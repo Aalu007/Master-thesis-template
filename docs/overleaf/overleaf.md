@@ -1,11 +1,8 @@
-# Usage at overleaf
+# Usage at Overleaf
 
-<!-- toc -->
-
-- [Automatic setup](#automatic-setup)
-- [Manual setup](#manual-setup)
-
-<!-- tocstop -->
+> **PDF version**: These guides can be read as a single PDF compiled from the
+> LaTeX sources in the `docs/` directory. Run `latexmk guide` inside `docs/` to
+> produce `guide.pdf`.
 
 ## Automatic setup
 

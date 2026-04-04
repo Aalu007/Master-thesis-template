@@ -1,7 +1,14 @@
 # Writing Guide
 
-This guide describes what to write in each section of your thesis, introduces
-useful writing patterns, and lists common antipatterns to avoid.
+> **PDF version**: These guides can be read as a single PDF compiled from the
+> LaTeX sources in this directory. Run `latexmk guide` inside `docs/` to
+> produce `guide.pdf`.
+
+The writing suggestions in this guide are drawn from several sources,
+including [Widom][widom], [Olson][olson], [Schimel][schimel],
+[Pinker][pinker], and [Strunk and White][strunk]. The guide describes what to
+write in each section of your thesis, introduces useful writing patterns, and
+lists common antipatterns to avoid.
 
 ## The scientific argument
 
@@ -39,16 +46,35 @@ if you must):
 
 The introduction is a **self-contained summary** of your entire thesis. A reader
 should understand the problem, method, results, and their interpretation by
-reading the introduction alone. Write it after the other chapters, but take
-notes as you go.
+reading the introduction alone. By the time a reviewer finishes your
+introduction, they have likely made an initial decision about your work — the
+rest of the thesis either confirms or revises that impression. Write the
+introduction after the other chapters, but take notes as you go.
 
-| Section | Purpose |
-|---------|---------|
-| Context and Topic | Introduce the general subject, the specific topic of interest, and the objective. Every term with a specific meaning must be defined. (SM1) |
-| State of the Art | Contrast the current state of the art with the objective. Establish a **knowledge gap**. (SM1) |
-| Research Question | State how you address the gap. Make assumptions explicit. Break into sub-questions. (SM2) |
-| Method | Outline your method step by step, with forward references to later chapters. (SM3, SM4) |
-| Findings | Summarize evaluation setup, results, and interpretation. (SM5, SM6) |
+The introduction should answer the following five questions (adapted from
+Widom):
+
+1. **What is the problem?**
+   Introduce the general subject, the specific topic, and the objective.
+   Every term with a specific meaning must be defined. (SM1)
+2. **Why is it interesting and important?**
+   Motivate the problem with real-world relevance or scientific
+   significance. (SM1)
+3. **Why is it hard?**
+   Explain why naive approaches fail or why existing solutions are
+   insufficient. Establish a **knowledge gap**. (SM1)
+4. **Why hasn't it been solved before?**
+   Contrast the current state of the art with the objective. Make
+   assumptions explicit. State how you address the gap and break it into
+   sub-questions. (SM1, SM2)
+5. **What are the key components of your approach and results?**
+   Outline your method step by step, with forward references to later
+   chapters. Summarize evaluation setup, results, and interpretation.
+   Include any specific limitations. (SM3–SM6)
+
+Close the introduction with a **summary of contributions**: a bullet list
+of the major contributions, each mentioning in which chapter it can be found.
+This doubles as an outline of the rest of the thesis.
 
 ### Chapter 2 — Related Work
 
@@ -75,6 +101,12 @@ Describe your method in enough detail for another student to reproduce your
 work. Give each major step its own section. For each step, first explain the
 concept (SM3), then provide execution details (SM4).
 
+Every section should **tell a story**: keep the reader engaged at every step
+and looking forward to the next one. Do not narrate the entire history of how
+you arrived at your results — just tell the story of the results themselves.
+Whenever possible, use a **running example** introduced early in the thesis and
+revisited throughout the technical chapters to make abstract concepts concrete.
+
 ### Chapter 6 — Evaluation
 
 This should be the most rigorous chapter. Structure it as:
@@ -97,11 +129,19 @@ defend** your findings against the state of the art. Discuss concretely:
 - What are the limitations?
 - What specific future work would overcome them?
 
+### Acknowledgements
+
+Do not forget the acknowledgements. Thank anyone who contributed through
+discussions, feedback on drafts, implementation help, or access to data and
+infrastructure. When in doubt about whether to include someone, include them.
+
 ### Appendix
 
 Supplementary material: additional figures, tables, proofs, code listings, raw
 data. Include material that is necessary for reproducibility but would
-interrupt the flow of the main text.
+interrupt the flow of the main text. Appendices should not contain material
+necessary for understanding the contributions — they serve as random-access
+substantiation of underlying details.
 
 ---
 
@@ -176,6 +216,22 @@ When listing items, keep them grammatically parallel:
 - Bad: "The system handles parsing, to transform data, and storage of results."
 - Good: "The system parses input, transforms data, and stores results."
 
+### P9 — Use "that" for defining, "which" for non-defining
+
+"That" introduces a defining (restrictive) clause; "which" introduces a
+non-defining (non-restrictive) clause set off by commas:
+
+- Defining: "The algorithms *that* are easy to implement all run in linear time."
+- Non-defining: "The algorithms, *which* are easy to implement, all run in linear time."
+
+### P10 — Avoid nonreferential "this"
+
+Do not use "this", "that", "these", or "it" without making clear what the
+pronoun refers to. Requiring explicit identification enforces clarity:
+
+- Vague: "This shows that the approach works."
+- Clear: "This improvement in recall shows that the approach works."
+
 ---
 
 ## Antipatterns
@@ -189,7 +245,7 @@ precise. They weaken your claims and signal a lack of rigor.
 
 | Weasel word | Problem | Fix |
 |-------------|---------|-----|
-| focus | Hides what you actually do. "We focus on X" — do you study it? Implement it? Evaluate it? | State the concrete action: "We evaluate X", "We implement X" |
+| focus | Hides what you actually do. "We focus on X" �� do you study it? Implement it? Evaluate it? | State the concrete action: "We evaluate X", "We implement X" |
 | leverage | Pretentious synonym for "use" | Write "use" |
 | utilize | Same as above | Write "use" |
 | various | How many? Which ones? | Be specific: "three datasets" |
@@ -255,13 +311,34 @@ obscure who did what and make the text harder to follow. See pattern P7.
 If a sentence requires more than two commas or exceeds three lines, split it.
 Scientific writing should be precise, not elaborate.
 
+### A11 — Vague "etc."
+
+Do not use "etc." unless the remaining items are completely obvious.
+Acceptable: "We number the phases 1, 3, 5, 7, etc." Unacceptable:
+"We measure performance factors such as volatility, scalability, etc."
+
+### A12 — Italics for emphasis
+
+Italics are for definitions and quotations, not for emphasis. Your writing
+should be constructed so that context alone provides sufficient emphasis. If
+you feel the need to italicize a word for emphasis, rewrite the sentence
+instead.
+
 ---
 
 ## Recommended reading
 
+- Jennifer Widom, [*Tips for Writing Technical Papers*][widom] — concise,
+  practical advice on every section of a research paper.
 - Randy Olson, *Houston, We Have a Narrative* — the ABT pattern and narrative
   structure in science.
 - Joshua Schimel, *Writing Science* — how to structure papers and theses as
   stories.
 - Steven Pinker, *The Sense of Style* — modern guide to clear writing.
 - Strunk and White, *The Elements of Style* — concise classic on English prose.
+
+[widom]: https://cs.stanford.edu/people/widom/paper-writing.html
+[olson]: https://press.uchicago.edu/ucp/books/book/chicago/H/bo21174162.html
+[schimel]: https://global.oup.com/academic/product/writing-science-9780199760244
+[pinker]: https://stevenpinker.com/publications/sense-style-thinking-persons-guide-writing-21st-century
+[strunk]: https://www.pearson.com/en-us/subject-catalog/p/elements-of-style-the/P200000005765

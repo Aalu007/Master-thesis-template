@@ -1,12 +1,16 @@
 # Technical Setup
 
+> **PDF version**: These guides can be read as a single PDF compiled from the
+> LaTeX sources in this directory. Run `latexmk guide` inside `docs/` to
+> produce `guide.pdf`.
+
 ## Prerequisites
 
 - **Linux**: Recent TeX Live distribution
 - **macOS**: Recent [TeX Live](https://www.tug.org/texlive/) (e.g., through [MacTeX](https://tug.org/mactex/))
 - **Windows**: Recent [MiKTeX](http://miktex.org/)
 
-See [latex-setup.md](latex-setup.md) for refined installation instructions.
+See [latex-setup.md](latex-setup.md) for detailed installation instructions.
 
 ## Compilation
 
