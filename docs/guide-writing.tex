@@ -1,0 +1,372 @@
+\section{Writing Guide}
+\label{sec:writing-guide}
+
+This guide describes what to write in each section of your thesis, introduces
+useful writing patterns, and lists common antipatterns to avoid.
+
+% ======================================================================
+\subsection{The scientific argument}
+\label{sec:scientific-argument}
+
+Your entire thesis makes a \emph{scientific argument} following the scientific
+method.  Every chapter contributes to one or more of these steps:
+
+\begin{enumerate}
+  \item \sm{1}~--- \textbf{State of the art}: Explicate assumptions and prior knowledge.
+  \item \sm{2}~--- \textbf{Research question}: Formulate a clear problem or hypothesis.
+  \item \sm{3}~--- \textbf{Method}: Describe your method so that others can reproduce it.
+  \item \sm{4}~--- \textbf{Execution}: Provide specific details of how you applied the method.
+  \item \sm{5}~--- \textbf{Results}: Report measurements without interpretation.
+  \item \sm{6}~--- \textbf{Interpretation}: Contextualize results and draw conclusions.
+\end{enumerate}
+
+These steps must appear in this order.  The most common structural mistake is
+writing interpretation (\sm{6}) before the results (\sm{5}) have been fully
+described.
+
+% ======================================================================
+\subsection{What to write in each chapter}
+\label{sec:chapters}
+
+% ----------------------------------------------------------------------
+\subsubsection{Abstract}
+
+Write the abstract \textbf{last}.  Replace each bullet below with one sentence
+(two if you must):
+
+\begin{itemize}
+  \item What is the topic?
+  \item What is the key research question?
+  \item Why has nobody adequately answered it yet?
+  \item How did you tackle it? (your approach)
+  \item How did you carry out the research? (experiments, software, case studies)
+  \item What is the key finding or impact?
+\end{itemize}
+
+% ----------------------------------------------------------------------
+\subsubsection{Chapter~1~--- Introduction}
+
+The introduction is a \textbf{self-contained summary} of your entire thesis.
+A reader should understand the problem, method, results, and their
+interpretation by reading the introduction alone.  Write it after the other
+chapters, but take notes as you go.
+
+\begin{longtable}{@{}lp{0.72\linewidth}@{}}
+  \toprule
+  \textbf{Section} & \textbf{Purpose} \\
+  \midrule
+  Context and Topic &
+    Introduce the general subject, the specific topic of interest, and the
+    objective.  Every term with a specific meaning must be defined.\ (\sm{1}) \\
+  State of the Art &
+    Contrast the current state of the art with the objective.  Establish a
+    \textbf{knowledge gap}.\ (\sm{1}) \\
+  Research Question &
+    State how you address the gap.  Make assumptions explicit.  Break into
+    sub-questions.\ (\sm{2}) \\
+  Method &
+    Outline your method step by step, with forward references to later
+    chapters.\ (\sm{3}, \sm{4}) \\
+  Findings &
+    Summarize evaluation setup, results, and interpretation.\
+    (\sm{5}, \sm{6}) \\
+  \bottomrule
+\end{longtable}
+
+% ----------------------------------------------------------------------
+\subsubsection{Chapter~2~--- Related Work}
+
+Provide a comprehensive discussion of prior work.  For each piece of related
+work, explain \textbf{in which way} the problem you are solving has not been
+solved by it.  Close by clarifying the positioning of your research question
+relative to all prior work.
+
+% ----------------------------------------------------------------------
+\subsubsection{Chapter~3~--- Foundations}
+
+Provide exactly the background knowledge needed to understand your technical
+chapters.  Assume the reader is a fellow student in your program who has not
+studied your specific topic.  Only introduce definitions you actually use
+later.
+
+% ----------------------------------------------------------------------
+\subsubsection{Chapter~4~--- Problem Statement}
+
+Introduce the problem context in more detail than the introduction allowed.
+Include data descriptions, context assumptions, and requirements.  Then
+formulate more concrete sub-problems and a more detailed method.
+
+% ----------------------------------------------------------------------
+\subsubsection{Chapter~5~--- Method}
+
+Describe your method in enough detail for another student to reproduce your
+work.  Give each major step its own section.  For each step, first explain the
+concept (\sm{3}), then provide execution details (\sm{4}).
+
+% ----------------------------------------------------------------------
+\subsubsection{Chapter~6~--- Evaluation}
+
+This should be the most rigorous chapter.  Structure it as:
+
+\begin{longtable}{@{}lp{0.72\linewidth}@{}}
+  \toprule
+  \textbf{Section} & \textbf{Purpose} \\
+  \midrule
+  Objective   & What do you evaluate?  What do you measure?\ (\sm{2}) \\
+  Setup       & Data, tools, participants, baselines, metrics.\ (\sm{3}) \\
+  Execution   & All details needed for reproducibility.\ (\sm{4}) \\
+  Results     & Report measurements.  Describe figures and tables.
+                \textbf{Do not interpret.}\ (\sm{5}) \\
+  Discussion  & Now interpret.  Base your interpretation only on the written
+                results.\ (\sm{6}) \\
+  \bottomrule
+\end{longtable}
+
+% ----------------------------------------------------------------------
+\subsubsection{Chapter~7~--- Conclusion and Outlook}
+
+Your conclusions are not a factual summary.  They \textbf{position, interpret,
+and defend} your findings against the state of the art.  Discuss concretely:
+
+\begin{itemize}
+  \item Which findings advance knowledge toward the general objective?
+  \item Which parts did you solve?  Which parts did you fail at?
+  \item What are the limitations?
+  \item What specific future work would overcome them?
+\end{itemize}
+
+% ----------------------------------------------------------------------
+\subsubsection{Appendix}
+
+Supplementary material: additional figures, tables, proofs, code listings, raw
+data.  Include material that is necessary for reproducibility but would
+interrupt the flow of the main text.
+
+% ======================================================================
+\subsection{Writing patterns}
+\label{sec:writing-patterns}
+
+The following numbered patterns are useful structures for paragraphs and
+sections in scientific writing.
+
+% ----------------------------------------------------------------------
+\subsubsection{\pat{1}~--- ABT (And, But, Therefore)}
+
+The \textbf{ABT pattern} (Randy Olson, \emph{Houston, We Have a Narrative}) is
+the fundamental structure of a scientific argument:
+
+\begin{quote}
+  [Context] \textbf{and} [further context], \textbf{but} [problem/gap],
+  \textbf{therefore} [what we do about it].
+\end{quote}
+
+Example:
+
+\begin{quote}
+  Machine learning models are widely deployed in production \textbf{and} are
+  expected to maintain their accuracy over time, \textbf{but} data
+  distributions shift in practice, causing silent degradation,
+  \textbf{therefore} we develop a method to detect distribution shifts using
+  explanation distributions.
+\end{quote}
+
+Use ABT for: introductions, abstracts, motivation paragraphs, and the opening
+of any section that introduces a problem.
+
+% ----------------------------------------------------------------------
+\subsubsection{\pat{2}~--- Topic sentence first}
+
+Begin every paragraph with a \textbf{topic sentence} that states the main
+claim or point.  The rest of the paragraph supports it.  A reader skimming
+only the first sentence of each paragraph should be able to follow the overall
+argument.
+
+% ----------------------------------------------------------------------
+\subsubsection{\pat{3}~--- Known-to-new}
+
+Each sentence should start with \textbf{known information} (already introduced
+or generally accepted) and end with \textbf{new information}.  This creates a
+natural flow where the reader is never lost.
+
+% ----------------------------------------------------------------------
+\subsubsection{\pat{4}~--- One idea per paragraph}
+
+Each paragraph should develop exactly \textbf{one idea}.  If you find yourself
+making two points, split the paragraph.  If a paragraph is only one sentence,
+it probably belongs to the previous or next paragraph.
+
+% ----------------------------------------------------------------------
+\subsubsection{\pat{5}~--- Signposting}
+
+Use forward references and transition sentences to guide the reader through
+the structure:
+
+\begin{quote}
+  Section~3.1 introduces the data model.  Section~3.2 describes the extraction
+  pipeline.  Section~3.3 evaluates extraction quality.
+\end{quote}
+
+This is especially important at the beginning of chapters.
+
+% ----------------------------------------------------------------------
+\subsubsection{\pat{6}~--- Describe before you interpret}
+
+When presenting results, \textbf{first describe} what the reader can observe
+in the figure/table/measurement (\sm{5}), \textbf{then interpret} what it
+means (\sm{6}).  Never combine description and interpretation in the same
+sentence.
+
+% ----------------------------------------------------------------------
+\subsubsection{\pat{7}~--- Active voice}
+
+Prefer active voice over passive voice.  Active voice is shorter, clearer, and
+assigns responsibility:
+
+\begin{itemize}
+  \item Passive: \enquote{The model was trained on the dataset.}
+  \item Active: \enquote{We trained the model on the dataset.}
+\end{itemize}
+
+% ----------------------------------------------------------------------
+\subsubsection{\pat{8}~--- Parallel structure}
+
+When listing items, keep them grammatically parallel:
+
+\begin{itemize}
+  \item Bad: \enquote{The system handles parsing, to transform data, and storage of results.}
+  \item Good: \enquote{The system parses input, transforms data, and stores results.}
+\end{itemize}
+
+% ======================================================================
+\subsection{Antipatterns}
+\label{sec:antipatterns}
+
+The following are common mistakes in scientific writing.  Avoid them.
+
+% ----------------------------------------------------------------------
+\subsubsection{\apatt{1}~--- Weasel words}
+
+Weasel words are vague qualifiers that sound meaningful but say nothing
+precise.  They weaken your claims and signal a lack of rigor.
+
+\begin{longtable}{@{}lp{0.33\linewidth}p{0.33\linewidth}@{}}
+  \toprule
+  \textbf{Weasel word} & \textbf{Problem} & \textbf{Fix} \\
+  \midrule
+  focus &
+    Hides what you actually do.  \enquote{We focus on~X}~--- do you study it?
+    Implement it?  Evaluate it? &
+    State the concrete action: \enquote{We evaluate~X}, \enquote{We implement~X} \\
+  leverage &
+    Pretentious synonym for \enquote{use} &
+    Write \enquote{use} \\
+  utilize &
+    Same as above &
+    Write \enquote{use} \\
+  various &
+    How many?  Which ones? &
+    Be specific: \enquote{three datasets} \\
+  significant &
+    Statistically significant or just \enquote{big}? &
+    Use \enquote{statistically significant ($p < 0.05$)} or choose a precise adjective \\
+  novel &
+    Let the reader judge novelty from your contribution &
+    Remove it, or state specifically what has not been done before \\
+  state-of-the-art &
+    Often used without evidence &
+    Cite the actual state of the art and compare \\
+  in order to &
+    Verbose &
+    Write \enquote{to} \\
+  it is important to note that &
+    Filler &
+    Delete it and just state the thing \\
+  it should be noted that &
+    Same &
+    Delete \\
+  a number of &
+    How many? &
+    State the number \\
+  \bottomrule
+\end{longtable}
+
+% ----------------------------------------------------------------------
+\subsubsection{\apatt{2}~--- Dangling motivation}
+
+Starting a section with \enquote{In recent years, X has gained increasing
+attention\ldots} without ever connecting it to your specific problem.  If a
+sentence does not contribute to your argument, remove it.
+
+% ----------------------------------------------------------------------
+\subsubsection{\apatt{3}~--- Interpretation before results}
+
+Claiming that a method \enquote{works well} or \enquote{outperforms} before
+presenting the actual measurements.  Describe the numbers first, then
+interpret them.
+
+% ----------------------------------------------------------------------
+\subsubsection{\apatt{4}~--- Wall of references}
+
+Citing five or more references in a row without discussing any of them:
+\enquote{[1,\,2,\,3,\,4,\,5]}.  Each citation should serve a purpose.  If
+you cite it, discuss it~--- even briefly.
+
+% ----------------------------------------------------------------------
+\subsubsection{\apatt{5}~--- Orphan figures and tables}
+
+Including a figure or table without referencing it in the text, or referencing
+it without explaining what the reader should observe.  Every figure and table
+must be:
+
+\begin{enumerate}
+  \item Referenced in the text (\lstinline[style=latex]|\cref{fig:...}|)
+  \item Described: explain how to read it, what the axes/columns mean
+  \item Discussed: point out the key observations
+\end{enumerate}
+
+% ----------------------------------------------------------------------
+\subsubsection{\apatt{6}~--- Jargon without definition}
+
+Using a technical term before defining it.  The first occurrence of any
+domain-specific term must include a clear definition or explanation.
+
+% ----------------------------------------------------------------------
+\subsubsection{\apatt{7}~--- Overclaiming}
+
+Claiming generality beyond what your experiments support.  If you evaluated on
+three datasets, do not write \enquote{our method works for all image data.}
+Write \enquote{our method performed well on the three datasets we evaluated.}
+
+% ----------------------------------------------------------------------
+\subsubsection{\apatt{8}~--- Missing baselines}
+
+Presenting results without comparing them to any baseline or existing method.
+Without a point of comparison, the reader cannot judge whether your results
+are good.
+
+% ----------------------------------------------------------------------
+\subsubsection{\apatt{9}~--- Passive voice overuse}
+
+Occasional passive voice is fine, but entire paragraphs in passive voice
+obscure who did what and make the text harder to follow.  See pattern~\pat{7}.
+
+% ----------------------------------------------------------------------
+\subsubsection{\apatt{10}~--- Long sentences}
+
+If a sentence requires more than two commas or exceeds three lines, split it.
+Scientific writing should be precise, not elaborate.
+
+% ======================================================================
+\subsection{Recommended reading}
+\label{sec:recommended-reading}
+
+\begin{itemize}
+  \item Randy Olson, \emph{Houston, We Have a Narrative}~--- the ABT pattern
+    and narrative structure in science.
+  \item Joshua Schimel, \emph{Writing Science}~--- how to structure papers and
+    theses as stories.
+  \item Steven Pinker, \emph{The Sense of Style}~--- modern guide to clear
+    writing.
+  \item Strunk and White, \emph{The Elements of Style}~--- concise classic on
+    English prose.
+\end{itemize}

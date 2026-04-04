@@ -1,0 +1,228 @@
+\section{Technical Setup}
+\label{sec:technical-setup}
+
+% ======================================================================
+\subsection{Prerequisites}
+\label{sec:prerequisites}
+
+\begin{itemize}
+  \item \textbf{Linux}: Recent TeX~Live distribution
+  \item \textbf{macOS}: Recent \href{https://www.tug.org/texlive/}{TeX~Live}
+    (e.g., through \href{https://tug.org/mactex/}{MacTeX})
+  \item \textbf{Windows}: Recent \href{http://miktex.org/}{MiKTeX}
+\end{itemize}
+
+See \autoref{sec:latex-setup} for refined installation instructions.
+
+% ======================================================================
+\subsection{Compilation}
+\label{sec:compilation}
+
+The main document is \file{main.tex}.  Compile with:
+
+\begin{lstlisting}[style=bash]
+latexmk main
+\end{lstlisting}
+
+Or using the Makefile:
+
+\begin{lstlisting}[style=bash]
+make
+\end{lstlisting}
+
+To enable \pkg{latexmk}, move \file{\_latexmkrc} to \file{.latexmkrc}.
+
+For automatic recompilation on file changes:
+
+\begin{lstlisting}[style=bash]
+latexmk -pvc main
+\end{lstlisting}
+
+% ----------------------------------------------------------------------
+\subsubsection{Manual compilation}
+
+\begin{lstlisting}[style=bash]
+lualatex --synctex=1 --shell-escape main
+biber main
+lualatex --synctex=1 --shell-escape main
+lualatex --synctex=1 --shell-escape main
+\end{lstlisting}
+
+% ----------------------------------------------------------------------
+\subsubsection{Makefile targets}
+
+\begin{description}[style=nextline, font=\ttfamily]
+  \item[make]         Build the PDF.
+  \item[make clean]   Remove build artifacts (same as \texttt{latexmk -C}).
+  \item[make format]  Reformat \file{.tex} files (one sentence per line).
+  \item[make aspell]  Interactive spell checking.
+  \item[make stand]   Create a snapshot PDF.
+  \item[make view]    Open the PDF viewer.
+  \item[make mrproper] Clean up including editor backup files.
+\end{description}
+
+% ======================================================================
+\subsection{Editor configuration}
+\label{sec:editor-config}
+
+% ----------------------------------------------------------------------
+\subsubsection{VS~Code}
+
+Recommended extensions:
+
+\begin{itemize}
+  \item \href{https://marketplace.visualstudio.com/items?itemName=James-Yu.latex-workshop}{LaTeX Workshop}
+  \item \href{https://marketplace.visualstudio.com/items?itemName=tecosaur.latex-utilities}{LaTeX Utilities}
+  \item \href{https://marketplace.visualstudio.com/items?itemName=ltex-plus.vscode-ltex-plus}{LTeX+}~--- offline grammar and spell checker
+\end{itemize}
+
+Configure LaTeX Workshop to use \pkg{biber}.  Press
+\kbd{Shift}+\kbd{Ctrl}+\kbd{P}, select \enquote{Preferences: Open Settings
+(JSON)}, and add:
+
+\begin{lstlisting}[style=json]
+"latex-workshop.latex.recipes": [
+    {
+        "name": "lualatex + biber + lualatex x2",
+        "tools": ["lualatex", "biblatex", "lualatex", "lualatex"]
+    }
+],
+"latex-workshop.latex.tools": [
+    {
+        "name": "biblatex",
+        "command": "biblatex",
+        "args": ["%DOCFILE%"],
+        "env": {}
+    }
+]
+\end{lstlisting}
+
+Additional recommended settings are in \file{vscode.settings.json} (at the
+repository root).
+
+Remove the magic comments (\lstinline[style=latex]|% !TeX program ...|) at
+the top of \file{main.tex} if using LaTeX Workshop~--- they do not work
+reliably.
+
+% ----------------------------------------------------------------------
+\subsubsection{Emacs}
+
+Each chapter file includes local variables that set \texttt{TeX-master} to
+\file{main.tex}.  AUCTeX will compile the correct master file from any chapter
+buffer.
+
+% ----------------------------------------------------------------------
+\subsubsection{LTeX+ tips}
+
+Add a magic comment to set the language:
+
+\begin{lstlisting}[style=latex]
+% LTeX: language=en-US
+\end{lstlisting}
+
+Use \lstinline[style=latex]|\foreignlanguage{language}{text}| for inline
+language switching.
+
+% ======================================================================
+\subsection{Usage with Docker}
+\label{sec:docker}
+
+\begin{lstlisting}[style=bash]
+docker build -t ltg .
+docker run --rm -v "$(pwd):/workdir" ltg latexmk
+\end{lstlisting}
+
+% ======================================================================
+\subsection{Template features}
+\label{sec:template-features}
+
+\begin{itemize}
+  \item \href{http://www.luatex.org/}{\pkg{lualatex}} compiler (\pkg{pdflatex} also supported)
+  \item \href{https://www.ctan.org/pkg/biblatex}{\pkg{biblatex}}+\href{https://www.ctan.org/pkg/biber}{\pkg{biber}}
+    for bibliography management (UTF-8, \lstinline[style=latex]|\citeauthor|, etc.)
+  \item \href{https://ctan.org/pkg/microtype}{\pkg{microtype}} for microtypographic extensions
+  \item \href{https://ctan.org/pkg/cleveref}{\pkg{cleveref}} for smart cross-references
+    (\lstinline[style=latex]|\cref|, \lstinline[style=latex]|\Cref|)
+  \item \href{https://www.ctan.org/pkg/csquotes}{\pkg{csquotes}} for proper quotation marks
+    (\lstinline[style=latex]|\enquote{...}|)
+  \item \href{https://ctan.org/pkg/hyperref}{\pkg{hyperref}} for hyperlinked references
+  \item \href{https://ctan.org/pkg/minted}{\pkg{minted}} support (optional) for syntax-highlighted code listings
+  \item Copy-paste-safe ligatures via \texttt{glyphtounicode}
+  \item TODO annotations via \href{https://www.ctan.org/pkg/pdfcomment}{\pkg{pdfcomment}}
+  \item \href{https://www.ctan.org/pkg/latexmk}{\pkg{latexmk}} for automated compilation
+  \item \href{https://ctan.org/pkg/latexindent}{\pkg{latexindent}} configuration for consistent formatting
+\end{itemize}
+
+% ======================================================================
+\subsection{FAQs}
+\label{sec:faqs}
+
+\subsubsection*{Q: I get \texttt{pdfTeX error (font expansion): auto expansion is only possible with scalable fonts.}}
+
+Install the \texttt{cm-super} package.  Then run \texttt{initexmf --mkmaps}.
+
+\subsubsection*{Q: I get \texttt{Package csquotes Error: Unbalanced groups or invalid nesting.}}
+
+Choose between \verb|\MakeOuterQuote{"}| (plain quotes) or
+\verb|application"=specific| (babel hyphenation).  You cannot use both.
+
+\subsubsection*{Q: How can I reformat my \file{.tex} files?}
+
+\begin{lstlisting}[style=bash]
+latexindent -l -s -sl -w main.tex
+\end{lstlisting}
+
+Or: \texttt{make format}.
+
+\subsubsection*{Q: Font not found errors (\texttt{LatinModernMath-Regular}, \texttt{TeXGyreTermes}, etc.)}
+
+Install the corresponding TeX package manually: \texttt{lm-math},
+\texttt{tex-gyre}, \texttt{tex-gyre-math}, \texttt{libertine}.
+
+\subsubsection*{Q: \texttt{TeX capacity exceeded, sorry [main memory size=3000000].}}
+
+\begin{lstlisting}[style=bash]
+lualatex -shell-escape --extra-mem-top=10000000 --synctex=1 main.tex
+\end{lstlisting}
+
+\subsubsection*{Q: \texttt{ngerman-x-latest} is reported missing}
+
+Install the package \texttt{dehyph-exptl}.
+
+\subsubsection*{Q: MiKTeX complains about missing \file{.sty} files.}
+
+Open the \href{https://miktex.org/howto/miktex-console}{MiKTeX console} and
+refresh the package index.
+
+\subsubsection*{Q: biber/biblatex too old}
+
+Update your TeX distribution.  See the installation hints in
+\autoref{sec:latex-setup}.
+
+\subsubsection*{Q: Final version checklist}
+
+\begin{itemize}
+  \item Remove all \lstinline[style=latex]|\todo{...}| notes and
+    \lstinline[style=latex]|\usepackage{todonotes}| if present.
+  \item Search the PDF for \enquote{TODO}.
+  \item Run \texttt{lualatex} at least three times~--- check for
+    \enquote{undefined references}.
+  \item Use \lstinline[style=latex]|\largepage| and
+    \lstinline[style=latex]|\shortpage| to fix widows/orphans.
+  \item Do \textbf{not} change the margins unless you know exactly what you
+    are doing.
+\end{itemize}
+
+% ======================================================================
+\subsection{Further reading}
+\label{sec:further-reading}
+
+\begin{itemize}
+  \item \href{https://www.latex-project.org/news/2023/03/17/TLC3/}{\emph{The LaTeX Companion}}
+    by Frank Mittelbach and Ulrike Fischer
+  \item \href{https://doi.org/10.1007/978-3-540-69929-3}{\emph{How to Write Technical Reports}}
+    by Lutz Hering and Heike Hering
+  \item \href{http://www.press.uchicago.edu/ucp/books/book/chicago/C/bo10702043.html}{\emph{Cite Right}}
+    by Charles Lipson
+  \item Other LaTeX templates: \url{https://latextemplates.github.io/}
+\end{itemize}

@@ -1,0 +1,36 @@
+\section{Usage at Overleaf}
+\label{sec:overleaf}
+
+% ======================================================================
+\subsection{Automatic setup}
+\label{sec:overleaf-auto}
+
+\begin{enumerate}
+  \item Sign in at Overleaf and click on \enquote{Upload new project}.
+  \item Choose \enquote{Upload Zip}.
+  \item Select
+    \url{https://github.com/latextemplates/scientific-thesis-template/archive/main.zip}
+    for uploading.
+  \item Upload \file{main.zip}.
+  \item Ignore the import error for \file{latexmkrc}.
+  \item Choose the main file: for English, choose \file{main-english.tex}; for
+    German, choose \file{main-german.tex}.
+  \item Start working.
+\end{enumerate}
+
+% ======================================================================
+\subsection{Manual setup}
+\label{sec:overleaf-manual}
+
+\begin{enumerate}
+  \item Create a new Overleaf project.
+  \item Clone the Overleaf project using git.
+  \item Copy the template files to that directory.
+  \item Delete \file{.latexmkrc}.
+  \item Run:
+\begin{lstlisting}[style=bash]
+git add .
+git commit -m "initial import"
+git push
+\end{lstlisting}
+\end{enumerate}

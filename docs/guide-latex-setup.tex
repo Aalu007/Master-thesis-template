@@ -1,0 +1,176 @@
+\section{Recommended LaTeX Environments}
+\label{sec:latex-setup}
+
+% ======================================================================
+\subsection{TeXStudio as LaTeX editor}
+\label{sec:texstudio}
+
+Grammar and spell checking is available at
+\href{http://texstudio.sourceforge.net/}{TeXstudio}.  Please download
+\href{https://languagetool.org/}{LanguageTool} and
+\href{http://wiki.languagetool.org/checking-la-tex-with-languagetool#toc4}{configure
+TeXstudio to use it}.  Note that it is enough to point to
+\file{languagetool-server.jar}.
+
+The template is compiled using normal compilation commands.  Your LaTeX
+environment (such as TeXStudio) should take care of the compilation
+transparently.
+
+If you open \file{main-minted-german.tex}, there will be a warning that the
+compilation command will be overridden.  Please answer \enquote{(a) allow for
+this document}.
+
+At \enquote{Build \& View}, there will be a question to update to
+\pkg{biber}.  Please answer \enquote{(a) allow for this document}.
+
+When the \enquote{Package Installation} dialog pops up at TeXStudio, choose
+your username at \enquote{The package will be installed for:} and uncheck
+\enquote{Always show this dialog before installing packages.}  If you want to
+include \file{.svg} graphics,
+\href{https://inkscape.org/}{inkscape} has to be in your path.
+
+\textbf{Attention!} The first compilation will take \textbf{at least
+30~seconds}, because there will be some LaTeX packages installed.
+
+If TeXstudio does not fit your needs, check
+\href{http://tex.stackexchange.com/questions/339/latex-editors-ides}{the list
+of all available LaTeX editors}.
+
+% ======================================================================
+\subsection{JabRef for managing literature}
+\label{sec:jabref}
+
+Use \href{https://www.jabref.org}{JabRef} to manage your bibliography.  Quick
+installation using \href{https://chocolatey.org/}{Chocolatey}:
+
+\begin{lstlisting}[style=bash]
+choco install texstudio languagetool jabref
+\end{lstlisting}
+
+A comparison to other literature management software is available at
+\url{https://ultimate-comparisons.github.io/ultimate-reference-management-software-comparison/}.
+
+% ======================================================================
+\subsection{Installation hints for Ubuntu}
+\label{sec:install-ubuntu}
+
+From Ubuntu~18.10 onwards, the basic version of the template works without
+issues.  Advanced usages such as syntax highlighting with
+\href{https://www.ctan.org/pkg/minted}{\pkg{minted}} need more configuration.
+
+Ubuntu~16.04
+\href{https://bugs.launchpad.net/ubuntu/+source/biber/+bug/1589644}{ships
+biber~2.4}, so you have to upgrade your TeX~Live distribution.  The easiest
+way is to uninstall the Ubuntu package and use
+\href{https://github.com/scottkosty/install-tl-ubuntu}{install-tl-ubuntu}.
+Then follow the
+\href{http://tex.stackexchange.com/a/55459/9075}{instructions on
+TeX.SX} to update your TeX~Live distribution.
+
+An always-working solution is to use the
+\href{https://gitlab.com/islandoftex/images/texlive#tex-live-docker-image}{Docker
+image}, which provides a perfectly configured LaTeX distribution with all
+required tools.
+
+% ----------------------------------------------------------------------
+\subsubsection{Docker setup for Ubuntu}
+
+\begin{enumerate}
+  \item Execute \texttt{sudo visudo} to edit the sudoers file.
+  \item Add the line\\
+    \texttt{myusername ALL = (root) NOPASSWD: /usr/bin/docker}\\
+    (replace \texttt{myusername} accordingly).
+  \item Execute:\\
+    \texttt{sudo docker pull registry.gitlab.com/islandoftex/images/texlive:latest}\\
+    This will download approximately 4\,GB.
+  \item Open TeXstudio.
+  \item Go to \emph{Options $\to$ Configure TeXstudio $\to$ Commands}.
+  \item Set \enquote{PdfLaTeX} to:
+\begin{lstlisting}[style=bash,basicstyle=\scriptsize\ttfamily]
+docker run --rm -v DIROFTEXDOCUMENT:DIROFTEXDOCUMENT \
+  --workdir=DIROFTEXDOCUMENT \
+  registry.gitlab.com/islandoftex/images/texlive:latest \
+  pdflatex --shell-escape -synctex=1 -interaction=nonstopmode %.tex
+\end{lstlisting}
+    Replace \texttt{DIROFTEXDOCUMENT} by the directory of your LaTeX document
+    (e.g., \file{/home/user/thesis}).
+  \item Set \enquote{LuaLaTeX} analogously, replacing \texttt{pdflatex} with
+    \texttt{lualatex}.
+  \item Set \enquote{Biber} analogously, replacing the compiler command with
+    \texttt{biber~\%}.
+  \item Verify that the \texttt{docker pull} command from step~3 succeeded.
+  \item Press \kbd{F6} in TeXstudio to test compilation.
+\end{enumerate}
+
+% ======================================================================
+\subsection{Installation hints for Windows}
+\label{sec:install-windows}
+
+The default installation of MiKTeX might ship with incompatible
+\pkg{biblatex} and \pkg{biber} packages.  \textbf{You have to keep your
+MiKTeX up to date.}  If you followed the linked installation steps, you only
+have to run \enquote{Update MiKTeX}.  Otherwise, run both \enquote{Update
+MiKTeX (Admin)} and \enquote{Update MiKTeX} and check in both tools for
+updates.
+
+% ----------------------------------------------------------------------
+\subsubsection{Preparations}
+
+\begin{enumerate}
+  \item Install \href{https://chocolatey.org/}{Chocolatey}:
+    \begin{enumerate}
+      \item Open \texttt{cmd.exe} as Administrator.
+      \item Paste and press \kbd{Enter}:
+\begin{lstlisting}[style=bash,basicstyle=\scriptsize\ttfamily]
+@"%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe" ^
+  -NoProfile -InputFormat None -ExecutionPolicy Bypass ^
+  -Command "iex ((New-Object System.Net.WebClient).DownloadString( ^
+  'https://chocolatey.org/install.ps1'))" ^
+  && SET "PATH=%PATH%;%ALLUSERSPROFILE%\chocolatey\bin"
+\end{lstlisting}
+    \end{enumerate}
+  \item Enable global confirmation:
+\begin{lstlisting}[style=bash]
+choco feature enable -n=allowGlobalConfirmation
+\end{lstlisting}
+  \item Install necessary tooling:
+\begin{lstlisting}[style=bash]
+choco install texstudio sumatrapdf.install strawberryperl jre8 jabref languagetool
+\end{lstlisting}
+  \item If \href{http://plantuml.com/}{PlantUML} is needed, follow the
+    instructions at \url{https://koppor.github.io/plantuml/}.
+\end{enumerate}
+
+% ----------------------------------------------------------------------
+\subsubsection{Recommended setup of MiKTeX}
+
+\begin{enumerate}
+  \item Download the basic installer from \url{http://miktex.org/download}.
+  \item Start it.
+  \item First screen: Read the license conditions.
+    Check \enquote{I accept the MiKTeX copying conditions} and click
+    \enquote{Next}.
+  \item Second screen (\enquote{Shared Installation}): Install MiKTeX for
+    \enquote{Only for: \texttt{username}}.  Click \enquote{Next}.
+  \item Third screen (\enquote{Installation Directory}): Set to
+    \texttt{C:\textbackslash MiKTeX}.  Click \enquote{Next}.
+  \item Fourth screen (\enquote{Settings}): Preferred paper: \textbf{A4}.
+    Install missing packages on the fly: \textbf{Yes}.  Click \enquote{Next}.
+  \item Fifth screen: Press \enquote{Start}.  Installation takes about
+    5~minutes.
+  \item At the last screen: Click \enquote{Close}.
+  \item After the installation, open \texttt{cmd.exe} and run:
+\begin{lstlisting}[style=bash]
+refreshenv
+mpm --update-db
+mpm --update
+mpm --install=tex-gyre
+mpm --install=tex-gyre-math
+mpm --install=cm-super
+initexmf --update-fndb
+initexmf --mklinks --force
+\end{lstlisting}
+    Ensure that no other MiKTeX tooling (such as the
+    \href{https://miktex.org/howto/miktex-console}{MiKTeX Console}) is running
+    in parallel.
+\end{enumerate}

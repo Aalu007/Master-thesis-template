@@ -1,0 +1,70 @@
+% !TeX program = lualatex
+\documentclass[a4paper,10pt]{article}
+
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont{Latin Modern Mono}
+
+\usepackage[american]{babel}
+\usepackage{csquotes}
+\usepackage{microtype}
+\usepackage{hyperref}
+\hypersetup{
+  colorlinks  = true,
+  linkcolor   = [rgb]{0.0,0.2,0.6},
+  citecolor   = [rgb]{0.0,0.4,0.2},
+  urlcolor    = [rgb]{0.0,0.2,0.6},
+  pdftitle    = {Template Guide -- Analytic Computing},
+  pdfsubject  = {LaTeX template documentation},
+}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{listings}
+\lstset{
+  basicstyle   = \small\ttfamily,
+  breaklines   = true,
+  frame        = single,
+  framerule    = 0.4pt,
+  xleftmargin  = 1em,
+  xrightmargin = 1em,
+  columns      = fullflexible,
+  keepspaces   = true,
+  aboveskip    = 0.8em,
+  belowskip    = 0.8em,
+}
+\lstdefinestyle{bash}{language=bash}
+\lstdefinestyle{json}{language={}}
+\lstdefinestyle{latex}{language=[LaTeX]TeX, texcsstyle=*\bfseries}
+
+\usepackage{xspace}
+\usepackage{parskip}
+
+% ── Convenience commands ──────────────────────────────────────────────
+\newcommand{\pkg}[1]{\textsf{#1}}
+\newcommand{\file}[1]{\texttt{#1}}
+\newcommand{\kbd}[1]{\textsf{\small #1}}
+\newcommand{\sm}[1]{\textbf{SM#1}}
+\newcommand{\pat}[1]{\textbf{P#1}}
+\newcommand{\apatt}[1]{\textbf{A#1}}
+
+\title{Template Guide\\[4pt]
+  \large Analytic Computing, University of Stuttgart}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\clearpage
+
+\input{guide-writing}
+\clearpage
+\input{guide-technical-setup}
+\clearpage
+\input{guide-latex-setup}
+\clearpage
+\input{guide-overleaf}
+
+\end{document}
