@@ -1,167 +1,62 @@
-\section{Recommended LaTeX Environments}
+\section{LaTeX Installation and Editors}
 \label{sec:latex-setup}
 
 % ======================================================================
-\subsection{TeXStudio as LaTeX editor}
-\label{sec:texstudio}
+\subsection{Installing TeX~Live}
+\label{sec:install-texlive}
 
-Grammar and spell checking is available at
-\href{http://texstudio.sourceforge.net/}{TeXstudio}.  Please download
-\href{https://languagetool.org/}{LanguageTool} and
-\href{http://wiki.languagetool.org/checking-la-tex-with-languagetool#toc4}{configure
-TeXstudio to use it}.  Note that it is enough to point to
-\file{languagetool-server.jar}.
-
-The template is compiled using normal compilation commands.  Your LaTeX
-environment (such as TeXStudio) should take care of the compilation
-transparently.
-
-If you open \file{main-minted-german.tex}, there will be a warning that the
-compilation command will be overridden.  Please answer \enquote{(a) allow for
-this document}.
-
-At \enquote{Build \& View}, there will be a question to update to
-\pkg{biber}.  Please answer \enquote{(a) allow for this document}.
-
-When the \enquote{Package Installation} dialog pops up at TeXStudio, choose
-your username at \enquote{The package will be installed for:} and uncheck
-\enquote{Always show this dialog before installing packages.}  If you want to
-include \file{.svg} graphics,
-\href{https://inkscape.org/}{inkscape} has to be in your path.
-
-\textbf{Attention!} The first compilation will take \textbf{at least
-30~seconds}, because there will be some LaTeX packages installed.
-
-If TeXstudio does not fit your needs, check
-\href{http://tex.stackexchange.com/questions/339/latex-editors-ides}{the list
-of all available LaTeX editors}.
-
-% ======================================================================
-\subsection{JabRef for managing literature}
-\label{sec:jabref}
-
-Use \href{https://www.jabref.org}{JabRef} to manage your bibliography.  Quick
-installation using \href{https://chocolatey.org/}{Chocolatey}:
-
-\begin{lstlisting}[style=bash]
-choco install texstudio languagetool jabref
-\end{lstlisting}
-
-A comparison to other literature management software is available at
-\url{https://ultimate-comparisons.github.io/ultimate-reference-management-software-comparison/}.
-
-% ======================================================================
-\subsection{Installation hints for Ubuntu}
-\label{sec:install-ubuntu}
-
-From Ubuntu~18.10 onwards, the basic version of the template works without
-issues.  Advanced usages such as syntax highlighting with
-\href{https://www.ctan.org/pkg/minted}{\pkg{minted}} need more configuration.
-
-Ubuntu~16.04
-\href{https://bugs.launchpad.net/ubuntu/+source/biber/+bug/1589644}{ships
-biber~2.4}, so you have to upgrade your TeX~Live distribution.  The easiest
-way is to uninstall the Ubuntu package and use
-\href{https://github.com/scottkosty/install-tl-ubuntu}{install-tl-ubuntu}.
-Then follow the
-\href{http://tex.stackexchange.com/a/55459/9075}{instructions on
-TeX.SX} to update your TeX~Live distribution.
-
-An always-working solution is to use the
-\href{https://gitlab.com/islandoftex/images/texlive#tex-live-docker-image}{Docker
-image}, which provides a perfectly configured LaTeX distribution with all
-required tools.
+The template requires a reasonably recent
+\href{https://www.tug.org/texlive/}{TeX~Live} distribution (2022 or newer).
 
 % ----------------------------------------------------------------------
-\subsubsection{Docker setup for Ubuntu}
+\subsubsection{Linux}
 
-\begin{enumerate}
-  \item Execute \texttt{sudo visudo} to edit the sudoers file.
-  \item Add the line\\
-    \texttt{myusername ALL = (root) NOPASSWD: /usr/bin/docker}\\
-    (replace \texttt{myusername} accordingly).
-  \item Execute:\\
-    \texttt{sudo docker pull registry.gitlab.com/islandoftex/images/texlive:latest}\\
-    This will download approximately 4\,GB.
-  \item Open TeXstudio.
-  \item Go to \emph{Options $\to$ Configure TeXstudio $\to$ Commands}.
-  \item Set \enquote{PdfLaTeX} to:
-\begin{lstlisting}[style=bash,basicstyle=\scriptsize\ttfamily]
-docker run --rm -v DIROFTEXDOCUMENT:DIROFTEXDOCUMENT \
-  --workdir=DIROFTEXDOCUMENT \
-  registry.gitlab.com/islandoftex/images/texlive:latest \
-  pdflatex --shell-escape -synctex=1 -interaction=nonstopmode %.tex
-\end{lstlisting}
-    Replace \texttt{DIROFTEXDOCUMENT} by the directory of your LaTeX document
-    (e.g., \file{/home/user/thesis}).
-  \item Set \enquote{LuaLaTeX} analogously, replacing \texttt{pdflatex} with
-    \texttt{lualatex}.
-  \item Set \enquote{Biber} analogously, replacing the compiler command with
-    \texttt{biber~\%}.
-  \item Verify that the \texttt{docker pull} command from step~3 succeeded.
-  \item Press \kbd{F6} in TeXstudio to test compilation.
-\end{enumerate}
+Most distributions ship TeX~Live in their package repositories.  Install the
+full distribution to avoid missing packages:
 
-% ======================================================================
-\subsection{Installation hints for Windows}
-\label{sec:install-windows}
+\begin{description}[style=nextline, font=\ttfamily]
+  \item[Debian / Ubuntu]
+    \texttt{sudo apt install texlive-full}
+  \item[Fedora]
+    \texttt{sudo dnf install texlive-scheme-full}
+  \item[Arch Linux]
+    \texttt{sudo pacman -S texlive}
+\end{description}
 
-The default installation of MiKTeX might ship with incompatible
-\pkg{biblatex} and \pkg{biber} packages.  \textbf{You have to keep your
-MiKTeX up to date.}  If you followed the linked installation steps, you only
-have to run \enquote{Update MiKTeX}.  Otherwise, run both \enquote{Update
-MiKTeX (Admin)} and \enquote{Update MiKTeX} and check in both tools for
-updates.
+If your distribution ships an outdated TeX~Live, install the latest version
+directly from TUG using the
+\href{https://www.tug.org/texlive/acquire-netinstall.html}{official net
+installer}.
 
 % ----------------------------------------------------------------------
-\subsubsection{Preparations}
+\subsubsection{macOS}
 
-\begin{enumerate}
-  \item Install \href{https://chocolatey.org/}{Chocolatey}:
-    \begin{enumerate}
-      \item Open \texttt{cmd.exe} as Administrator.
-      \item Paste and press \kbd{Enter}:
-\begin{lstlisting}[style=bash,basicstyle=\scriptsize\ttfamily]
-@"%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe" ^
-  -NoProfile -InputFormat None -ExecutionPolicy Bypass ^
-  -Command "iex ((New-Object System.Net.WebClient).DownloadString( ^
-  'https://chocolatey.org/install.ps1'))" ^
-  && SET "PATH=%PATH%;%ALLUSERSPROFILE%\chocolatey\bin"
-\end{lstlisting}
-    \end{enumerate}
-  \item Enable global confirmation:
+Install \href{https://tug.org/mactex/}{MacTeX}, which provides a full
+TeX~Live distribution and a native preferences pane for managing it.
+Alternatively, install via \href{https://brew.sh/}{Homebrew}:
+
 \begin{lstlisting}[style=bash]
-choco feature enable -n=allowGlobalConfirmation
+brew install --cask mactex
 \end{lstlisting}
-  \item Install necessary tooling:
-\begin{lstlisting}[style=bash]
-choco install texstudio sumatrapdf.install strawberryperl jre8 jabref languagetool
-\end{lstlisting}
-  \item If \href{http://plantuml.com/}{PlantUML} is needed, follow the
-    instructions at \url{https://koppor.github.io/plantuml/}.
-\end{enumerate}
 
 % ----------------------------------------------------------------------
-\subsubsection{Recommended setup of MiKTeX}
+\subsubsection{Windows}
 
-\begin{enumerate}
-  \item Download the basic installer from \url{http://miktex.org/download}.
-  \item Start it.
-  \item First screen: Read the license conditions.
-    Check \enquote{I accept the MiKTeX copying conditions} and click
-    \enquote{Next}.
-  \item Second screen (\enquote{Shared Installation}): Install MiKTeX for
-    \enquote{Only for: \texttt{username}}.  Click \enquote{Next}.
-  \item Third screen (\enquote{Installation Directory}): Set to
-    \texttt{C:\textbackslash MiKTeX}.  Click \enquote{Next}.
-  \item Fourth screen (\enquote{Settings}): Preferred paper: \textbf{A4}.
-    Install missing packages on the fly: \textbf{Yes}.  Click \enquote{Next}.
-  \item Fifth screen: Press \enquote{Start}.  Installation takes about
-    5~minutes.
-  \item At the last screen: Click \enquote{Close}.
-  \item After the installation, open \texttt{cmd.exe} and run:
+Two options are available:
+
+\begin{itemize}
+  \item \href{https://www.tug.org/texlive/}{TeX~Live}~--- same distribution
+    as on Linux and macOS, available via the
+    \href{https://www.tug.org/texlive/acquire-netinstall.html}{net installer}.
+  \item \href{https://miktex.org/}{MiKTeX}~--- a Windows-native
+    distribution that installs missing packages on the fly.  Keep it up to
+    date via the
+    \href{https://miktex.org/howto/miktex-console}{MiKTeX Console}.
+\end{itemize}
+
+After installing MiKTeX, open a terminal and run:
+
 \begin{lstlisting}[style=bash]
-refreshenv
 mpm --update-db
 mpm --update
 mpm --install=tex-gyre
@@ -170,7 +65,90 @@ mpm --install=cm-super
 initexmf --update-fndb
 initexmf --mklinks --force
 \end{lstlisting}
-    Ensure that no other MiKTeX tooling (such as the
-    \href{https://miktex.org/howto/miktex-console}{MiKTeX Console}) is running
-    in parallel.
-\end{enumerate}
+
+% ----------------------------------------------------------------------
+\subsubsection{Docker}
+
+For reproducible builds or CI environments, use the
+\href{https://gitlab.com/islandoftex/images/texlive#tex-live-docker-image}{Island
+of TeX Docker image}:
+
+\begin{lstlisting}[style=bash]
+docker pull registry.gitlab.com/islandoftex/images/texlive:latest
+docker run --rm -v "$(pwd):/workdir" -w /workdir \
+  registry.gitlab.com/islandoftex/images/texlive:latest \
+  latexmk main
+\end{lstlisting}
+
+A \file{Dockerfile} is included in the repository for convenience (see
+\autoref{sec:docker}).
+
+% ======================================================================
+\subsection{Editors}
+\label{sec:editors}
+
+Any text editor can be used for LaTeX.  The following are popular choices with
+good LaTeX support.  Editor-specific configuration for this template is
+described in \autoref{sec:editor-config}.
+
+% ----------------------------------------------------------------------
+\subsubsection{VS~Code}
+
+\href{https://code.visualstudio.com/}{VS~Code} with the
+\href{https://marketplace.visualstudio.com/items?itemName=James-Yu.latex-workshop}{LaTeX
+Workshop} extension provides compilation, preview, SyncTeX, and
+autocompletion.  Add
+\href{https://marketplace.visualstudio.com/items?itemName=ltex-plus.vscode-ltex-plus}{LTeX+}
+for offline grammar and spell checking powered by
+\href{https://languagetool.org/}{LanguageTool}.
+
+% ----------------------------------------------------------------------
+\subsubsection{Emacs}
+
+\href{https://www.gnu.org/software/auctex/}{AUCTeX} is the standard LaTeX
+editing environment for Emacs.  It provides syntax highlighting, multi-file
+project support, and direct compilation.  Each chapter file in this template
+includes local variables that set \texttt{TeX-master} to \file{main.tex}, so
+AUCTeX compiles the correct master file from any chapter buffer.
+
+Useful companion packages:
+
+\begin{itemize}
+  \item \href{https://github.com/astoff/digestif}{\pkg{digestif}} or the
+    built-in \pkg{reftex}~--- cross-reference and citation completion.
+  \item \href{https://github.com/emacs-languagetool/flycheck-languagetool}{\pkg{flycheck-languagetool}}~---
+    grammar checking via LanguageTool.
+  \item \href{https://github.com/cdominik/cdlatex}{\pkg{cdlatex}}~--- fast
+    input of math symbols and environments.
+\end{itemize}
+
+% ----------------------------------------------------------------------
+\subsubsection{TeXStudio}
+
+\href{https://www.texstudio.org/}{TeXStudio} is a dedicated LaTeX IDE with an
+integrated PDF viewer, \pkg{biber} support, and built-in autocompletion.  It
+can be configured to use
+\href{https://languagetool.org/}{LanguageTool} for grammar and spell checking
+(point to \file{languagetool-server.jar} in the settings).
+
+When opening the template for the first time, TeXStudio may ask to allow
+\texttt{--shell-escape} and to switch the bibliography tool to \pkg{biber}.
+Answer \enquote{(a) allow for this document} in both cases.
+
+% ----------------------------------------------------------------------
+\subsubsection{Other editors}
+
+A comprehensive list of LaTeX editors is maintained at
+\href{https://tex.stackexchange.com/questions/339/latex-editors-ides}{TeX.SX}.
+Notable alternatives include \href{https://www.xm1math.net/texmaker/}{Texmaker},
+\href{https://kile.sourceforge.io/}{Kile} (KDE), and
+\href{https://pages.uoregon.edu/koch/texshop/}{TeXShop} (macOS).
+
+% ======================================================================
+\subsection{JabRef for managing literature}
+\label{sec:jabref}
+
+\href{https://www.jabref.org}{JabRef} is an open-source bibliography manager
+that works directly with \file{.bib} files.  It is available for Linux, macOS,
+and Windows.  Install it from your package manager or download it from the
+\href{https://www.jabref.org/#download}{JabRef website}.
