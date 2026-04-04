@@ -1,8 +1,12 @@
 \section{Writing Guide}
 \label{sec:writing-guide}
 
-This guide describes what to write in each section of your thesis, introduces
-useful writing patterns, and lists common antipatterns to avoid.
+The writing suggestions in this guide are drawn from several sources,
+including Widom~\cite{widom2006}, Olson~\cite{olson2015},
+Schimel~\cite{schimel2012}, Pinker~\cite{pinker2014}, and Strunk and
+White~\cite{strunk2000}.  The guide describes what to write in each section of
+your thesis, introduces useful writing patterns, and lists common antipatterns
+to avoid.
 
 % ======================================================================
 \subsection{The scientific argument}
@@ -48,30 +52,38 @@ Write the abstract \textbf{last}.  Replace each bullet below with one sentence
 
 The introduction is a \textbf{self-contained summary} of your entire thesis.
 A reader should understand the problem, method, results, and their
-interpretation by reading the introduction alone.  Write it after the other
-chapters, but take notes as you go.
+interpretation by reading the introduction alone.  By the time a reviewer
+finishes your introduction, they have likely made an initial decision about
+your work~--- the rest of the thesis either confirms or revises that
+impression.  Write the introduction after the other chapters, but take notes
+as you go.
 
-\begin{longtable}{@{}lp{0.72\linewidth}@{}}
-  \toprule
-  \textbf{Section} & \textbf{Purpose} \\
-  \midrule
-  Context and Topic &
-    Introduce the general subject, the specific topic of interest, and the
-    objective.  Every term with a specific meaning must be defined.\ (\sm{1}) \\
-  State of the Art &
-    Contrast the current state of the art with the objective.  Establish a
-    \textbf{knowledge gap}.\ (\sm{1}) \\
-  Research Question &
-    State how you address the gap.  Make assumptions explicit.  Break into
-    sub-questions.\ (\sm{2}) \\
-  Method &
+The introduction should answer the following five questions (adapted from
+Widom):
+
+\begin{enumerate}
+  \item \textbf{What is the problem?}
+    Introduce the general subject, the specific topic, and the objective.
+    Every term with a specific meaning must be defined.\ (\sm{1})
+  \item \textbf{Why is it interesting and important?}
+    Motivate the problem with real-world relevance or scientific
+    significance.\ (\sm{1})
+  \item \textbf{Why is it hard?}
+    Explain why naive approaches fail or why existing solutions are
+    insufficient.  Establish a \textbf{knowledge gap}.\ (\sm{1})
+  \item \textbf{Why hasn't it been solved before?}
+    Contrast the current state of the art with the objective.  Make
+    assumptions explicit.  State how you address the gap and break it into
+    sub-questions.\ (\sm{1}, \sm{2})
+  \item \textbf{What are the key components of your approach and results?}
     Outline your method step by step, with forward references to later
-    chapters.\ (\sm{3}, \sm{4}) \\
-  Findings &
-    Summarize evaluation setup, results, and interpretation.\
-    (\sm{5}, \sm{6}) \\
-  \bottomrule
-\end{longtable}
+    chapters.  Summarize evaluation setup, results, and interpretation.
+    Include any specific limitations.\ (\sm{3}--\sm{6})
+\end{enumerate}
+
+Close the introduction with a \textbf{summary of contributions}: a bullet list
+of the major contributions, each mentioning in which chapter it can be found.
+This doubles as an outline of the rest of the thesis.
 
 % ----------------------------------------------------------------------
 \subsubsection{Chapter~2~--- Related Work}
@@ -102,6 +114,13 @@ formulate more concrete sub-problems and a more detailed method.
 Describe your method in enough detail for another student to reproduce your
 work.  Give each major step its own section.  For each step, first explain the
 concept (\sm{3}), then provide execution details (\sm{4}).
+
+Every section should \textbf{tell a story}: keep the reader engaged at every
+step and looking forward to the next one.  Do not narrate the entire history of
+how you arrived at your results~--- just tell the story of the results
+themselves.  Whenever possible, use a \textbf{running example} introduced early
+in the thesis and revisited throughout the technical chapters to make abstract
+concepts concrete.
 
 % ----------------------------------------------------------------------
 \subsubsection{Chapter~6~--- Evaluation}
@@ -136,11 +155,20 @@ and defend} your findings against the state of the art.  Discuss concretely:
 \end{itemize}
 
 % ----------------------------------------------------------------------
+\subsubsection{Acknowledgements}
+
+Do not forget the acknowledgements.  Thank anyone who contributed through
+discussions, feedback on drafts, implementation help, or access to data and
+infrastructure.  When in doubt about whether to include someone, include them.
+
+% ----------------------------------------------------------------------
 \subsubsection{Appendix}
 
 Supplementary material: additional figures, tables, proofs, code listings, raw
 data.  Include material that is necessary for reproducibility but would
-interrupt the flow of the main text.
+interrupt the flow of the main text.  Appendices should not contain material
+necessary for understanding the contributions~--- they serve as random-access
+substantiation of underlying details.
 
 % ======================================================================
 \subsection{Writing patterns}
@@ -235,6 +263,31 @@ When listing items, keep them grammatically parallel:
 \begin{itemize}
   \item Bad: \enquote{The system handles parsing, to transform data, and storage of results.}
   \item Good: \enquote{The system parses input, transforms data, and stores results.}
+\end{itemize}
+
+% ----------------------------------------------------------------------
+\subsubsection{\pat{9}~--- Use \enquote{that} for defining, \enquote{which} for non-defining}
+
+\enquote{That} introduces a defining (restrictive) clause; \enquote{which}
+introduces a non-defining (non-restrictive) clause set off by commas:
+
+\begin{itemize}
+  \item Defining: \enquote{The algorithms \emph{that} are easy to implement all
+    run in linear time.}
+  \item Non-defining: \enquote{The algorithms, \emph{which} are easy to
+    implement, all run in linear time.}
+\end{itemize}
+
+% ----------------------------------------------------------------------
+\subsubsection{\pat{10}~--- Avoid nonreferential \enquote{this}}
+
+Do not use \enquote{this}, \enquote{that}, \enquote{these}, or \enquote{it}
+without making clear what the pronoun refers to.  Requiring explicit
+identification enforces clarity:
+
+\begin{itemize}
+  \item Vague: \enquote{This shows that the approach works.}
+  \item Clear: \enquote{This improvement in recall shows that the approach works.}
 \end{itemize}
 
 % ======================================================================
@@ -356,11 +409,30 @@ obscure who did what and make the text harder to follow.  See pattern~\pat{7}.
 If a sentence requires more than two commas or exceeds three lines, split it.
 Scientific writing should be precise, not elaborate.
 
+% ----------------------------------------------------------------------
+\subsubsection{\apatt{11}~--- Vague \enquote{etc.}}
+
+Do not use \enquote{etc.}\ unless the remaining items are completely obvious.
+Acceptable: \enquote{We number the phases 1, 3, 5, 7, etc.}  Unacceptable:
+\enquote{We measure performance factors such as volatility, scalability, etc.}
+
+% ----------------------------------------------------------------------
+\subsubsection{\apatt{12}~--- Italics for emphasis}
+
+Italics are for definitions and quotations, not for emphasis.  Your writing
+should be constructed so that context alone provides sufficient emphasis.  If
+you feel the need to italicize a word for emphasis, rewrite the sentence
+instead.
+
 % ======================================================================
 \subsection{Recommended reading}
 \label{sec:recommended-reading}
 
 \begin{itemize}
+  \item Jennifer Widom,
+    \href{https://cs.stanford.edu/people/widom/paper-writing.html}{\emph{Tips
+    for Writing Technical Papers}}~--- concise, practical advice on every
+    section of a research paper.
   \item Randy Olson, \emph{Houston, We Have a Narrative}~--- the ABT pattern
     and narrative structure in science.
   \item Joshua Schimel, \emph{Writing Science}~--- how to structure papers and

@@ -8,6 +8,8 @@
 
 \usepackage[american]{babel}
 \usepackage{csquotes}
+\usepackage[backend=biber,style=numeric,sorting=nyt]{biblatex}
+\addbibresource{guide.bib}
 \usepackage{microtype}
 \usepackage{hyperref}
 \hypersetup{
@@ -66,5 +68,7 @@
 \input{guide-latex-setup}
 \clearpage
 \input{guide-overleaf}
+
+\printbibliography
 
 \end{document}
